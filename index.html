@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Story</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ee2b4b",
+              "background-light": "#fff5f7",
+              "background-dark": "#221013",
+              "gold": "#D4AF37",
+              "rose-gold": "#B76E79",
+              "soft-pink": "#F4C2C2",
+              "deep-red": "#8B0000",
+              "cream": "#FFFDD0",
+              "maroon-bg": "#4a0404",
+              "ivory": "#fdfbf0",
+              "ink-dark": "#1a1a1a",
+              "maroon-text": "#661818",
+              "paper-yellow": "#fef9c3",
+              "paper-pink": "#fff1f2",
+              // Voice Note View Colors
+              "vn-primary": "#f472b6",
+              "vn-primary-dark": "#db2777",
+              "vn-primary-soft": "#fdf2f8",
+              "vinyl-black": "#1a1a1a",
+              "vn-bg": "#fffafb",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+              "handwriting": ["Patrick Hand", "cursive"],
+              "clean-print": ["Indie Flower", "cursive"],
+              "playful": ["Gochi Hand", "cursive"],
+              "serif": ["Playfair Display", "serif"],
+              "typewriter": ["Special Elite", "monospace"],
+              "messy": ["Caveat", "cursive"],
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+            backgroundImage: {
+              'soft-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #FFF0F3 100%)',
+              'lace-pattern': "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMiIgZmlsbD0iI2VlMmI0YiIgZmlsbC1vcGFjaXR5PSIwLjA1Ii8+PC9zdmc+')",
+            },
+            animation: {
+              'float-1': 'float 6s ease-in-out infinite',
+              'float-2': 'float 8s ease-in-out infinite reverse',
+              'float-3': 'float 7s ease-in-out infinite 1s',
+              'float': 'float 6s ease-in-out infinite',
+              'float-delayed': 'float 6s ease-in-out 3s infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'twinkle': 'twinkle 3s ease-in-out infinite',
+              'rock': 'rock 3s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              twinkle: {
+                  '0%, 100%': { opacity: '0.2', transform: 'scale(0.8)' },
+                  '50%': { opacity: '0.6', transform: 'scale(1.2) rotate(180deg)' },
+              },
+              rock: {
+                  '0%, 100%': { transform: 'rotate(-3deg)' },
+                  '50%': { transform: 'rotate(3deg)' },
+              }
+            },
+            boxShadow: {
+              'scrap': '2px 4px 12px rgba(0,0,0,0.4)',
+              'sticker': '0 2px 4px rgba(0,0,0,0.2)',
+              'float': '0 10px 20px rgba(0,0,0,0.5)',
+              'soft': '0 10px 40px -10px rgba(244, 114, 182, 0.15)',
+              'vinyl': '0 20px 50px -12px rgba(0, 0, 0, 0.25)',
+            }
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Homemade+Apple&family=Special+Elite&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Caveat:wght@400;700&family=Shadows+Into+Light&family=Gochi+Hand&family=Architects+Daughter&family=Patrick+Hand&family=Indie+Flower&display=swap" rel="stylesheet"/>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        min-height: 100dvh;
+      }
+      .gift-image-container {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1000px;
+      }
+      .gradient-button {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      }
+
+      /* Scrapbook Styles */
+      .crumpled-maroon {
+          background-color: #4a0404;
+          background-image: url('https://www.transparenttextures.com/patterns/black-paper.png');
+      }
+      .glitter-overlay {
+          background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+          pointer-events: none;
+      }
+      .paper-tear-top {
+          clip-path: polygon(0% 2%, 5% 0%, 10% 3%, 15% 1%, 20% 4%, 25% 1%, 30% 3%, 35% 0%, 40% 4%, 45% 2%, 50% 5%, 55% 1%, 60% 4%, 65% 2%, 70% 5%, 75% 1%, 80% 3%, 85% 0%, 90% 4%, 95% 2%, 100% 5%, 100% 100%, 0% 100%);
+      }
+      .paper-tear-bottom {
+          clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 95% 98%, 90% 94%, 85% 100%, 80% 96%, 75% 99%, 70% 95%, 65% 98%, 60% 94%, 55% 100%, 50% 96%, 45% 99%, 40% 95%, 35% 98%, 30% 94%, 25% 100%, 20% 96%, 15% 99%, 10% 95%, 5% 98%, 0% 94%);
+      }
+      .paper-edge-rough {
+          mask-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter><rect width="100%" height="100%" fill="white" filter="url(%23rough)"/></svg>');
+          -webkit-mask-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/></filter><rect width="100%" height="100%" fill="white" filter="url(%23rough)"/></svg>');
+      }
+      .washi-tape-pink {
+          background-color: rgba(255, 182, 193, 0.6);
+          backdrop-filter: blur(2px);
+          box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      }
+      .lined-paper {
+          background-image: repeating-linear-gradient(transparent, transparent 31px, #e5e7eb 32px);
+          background-position: 0 10px;
+          line-height: 32px;
+      }
+      
+      /* Voice Note View Styles */
+      @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+      }
+      .vinyl-spin {
+          animation: spin 8s linear infinite;
+      }
+      .dreamy-bg {
+          background: 
+              radial-gradient(circle at 10% 20%, rgba(244, 114, 182, 0.1) 0%, transparent 40%),
+              radial-gradient(circle at 90% 60%, rgba(244, 114, 182, 0.08) 0%, transparent 40%),
+              linear-gradient(to bottom, #fffafb, #ffffff);
+      }
+      .vinyl-texture {
+          background: repeating-radial-gradient(
+              circle at center,
+              #1a1a1a 0,
+              #1a1a1a 2px,
+              #262626 3px,
+              #1a1a1a 4px
+          );
+      }
+      .player-glass {
+          background: rgba(255, 255, 255, 0.7);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+      }
+      .waveform-container {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          height: 48px;
+          width: 100%;
+      }
+      .waveform-bar {
+          flex: 1;
+          border-radius: 99px;
+          background-color: #f472b6;opacity: 0.3;
+      }
+      .waveform-bar.played {
+          background-color: #db2777;opacity: 1;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
